@@ -9,6 +9,8 @@ import type pg from "pg";
 
 const HOUR = 3_600_000;
 const at = (hours: number) => new Date(Date.now() + hours * HOUR);
+/** Class start times land on the half hour, like a real timetable. */
+const slot = (hours: number) => new Date(Math.round((Date.now() + hours * HOUR) / (HOUR / 2)) * (HOUR / 2));
 const fee = (cents: number) => Math.round((cents * 1500) / 10_000);
 
 type Kind = "admin" | "studio" | "instructor";
@@ -169,7 +171,7 @@ export async function seed(client: pg.Client): Promise<void> {
       const row = await client.query<{ id: string }>(
         `insert into public.covers (studio_id, title, discipline, starts_at, duration_minutes, fee_cents, notes, status, created_by, created_at)
          values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) returning id`,
-        [studioId, cover.title, cover.discipline, at(cover.hours), cover.minutes, cover.cents, cover.notes ?? "", cover.status, users.get(manager),
+        [studioId, cover.title, cover.discipline, slot(cover.hours), cover.minutes, cover.cents, cover.notes ?? "", cover.status, users.get(manager),
           at(Math.min(cover.hours, 0) - 200)],
       );
       const coverId = row.rows[0].id;

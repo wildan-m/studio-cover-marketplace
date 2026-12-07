@@ -389,6 +389,7 @@ export async function cancelBooking(viewer: Viewer, bookingId: string, now: Date
       return { kind: "unpaid", refundCents: 0 };
     }
     if (booking.status !== "funds_held") throw new BookingError("This booking can no longer be cancelled");
+    if (new Date(booking.starts_at).getTime() <= now.getTime()) throw new BookingError("The class has already started; mark it taught or contact support");
     if (!booking.payment_intent_id) throw new BookingError("Booking has no recorded payment");
     const quote = cancellationQuote(booking.fee_cents, new Date(booking.starts_at), now);
     const refund = await getPayments().createRefund({

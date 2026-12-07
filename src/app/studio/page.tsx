@@ -85,10 +85,10 @@ export default async function StudioDashboard({ searchParams }: { searchParams: 
                             {b.status === "funds_held" && started ? (
                               <form action={markTaughtAction}><input type="hidden" name="bookingId" value={b.id} /><Button>Mark taught</Button></form>
                             ) : null}
-                            {b.status === "funds_held" || b.status === "awaiting_payment" ? (
+                            {(b.status === "funds_held" && !started) || b.status === "awaiting_payment" ? (
                               <form action={cancelBookingAction}>
                                 <input type="hidden" name="bookingId" value={b.id} />
-                                <Button variant="danger">{b.status === "awaiting_payment" ? "Cancel" : started ? "Cancel (late)" : quote.kind === "full_refund" ? `Cancel, refund ${money(quote.refundCents)}` : `Late cancel, refund ${money(quote.refundCents)}`}</Button>
+                                <Button variant="danger">{b.status === "awaiting_payment" ? "Cancel" : quote.kind === "full_refund" ? `Cancel, refund ${money(quote.refundCents)}` : `Late cancel, refund ${money(quote.refundCents)}`}</Button>
                               </form>
                             ) : null}
                           </div>

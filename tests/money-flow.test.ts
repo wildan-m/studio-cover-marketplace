@@ -93,6 +93,14 @@ describe("money flow through the payment simulator and the webhook handler", () 
     expect(amounts(ledger, "platform_fee")).toEqual([600]);
   });
 
+  it("does not cancel a class that has already started", async () => {
+    const manager = await viewer("manager1@classcover.test");
+    const booking = await bookingByTitle("Reformer Flow, Level 1");
+    await expect(cancelBooking(manager, booking.id)).rejects.toThrow("already started");
+    expect((await bookingByTitle("Reformer Flow, Level 1")).status).toBe("funds_held");
+    expect(amounts(await ledgerFor(booking.id), "refund")).toEqual([]);
+  });
+
   it("reverses the transfer when a paid-out charge is disputed", async () => {
     const booking = await bookingByTitle("Tower Class");
     await simulator.openDispute(booking.charge_id as string, 8500);

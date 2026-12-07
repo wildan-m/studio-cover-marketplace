@@ -55,7 +55,7 @@ const STATUS_TONE: Record<string, keyof typeof TONES> = {
 export function Badge({ status, label, tone }: { status?: string; label?: string; tone?: keyof typeof TONES }) {
   const key = tone ?? (status ? (STATUS_TONE[status] ?? "gray") : "gray");
   const text = label ?? (status ? sentenceCase(status) : "");
-  return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${TONES[key]}`}>{text}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${TONES[key]}`}>{text}</span>;
 }
 
 export function Button({ children, variant = "primary", name, value, formAction }: { children: ReactNode; variant?: "primary" | "secondary" | "danger"; name?: string; value?: string; formAction?: (formData: FormData) => void | Promise<void> }) {

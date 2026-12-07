@@ -74,8 +74,8 @@ export default async function LedgerPage({ searchParams }: { searchParams: Promi
                 <td className={td}>{shortDate(e.created_at)}</td>
                 <td className={td}><Badge status={e.kind} /></td>
                 <td className={`${td} font-medium ${e.kind === "refund" || e.kind === "transfer_reversal" ? "text-rose-700" : ""}`}>{money(e.amount_cents)}</td>
-                <td className={td}>{e.studio_name}</td>
-                <td className={td}>{e.instructor_name ?? ""}</td>
+                <td className={`${td} whitespace-nowrap`}>{e.studio_name}</td>
+                <td className={`${td} whitespace-nowrap`}>{e.instructor_name ?? ""}</td>
                 <td className={td}>{e.memo}<div className="font-mono text-xs text-stone-400">{e.external_ref} · {e.transfer_group.slice(0, 20)}…</div></td>
               </tr>
             ))}

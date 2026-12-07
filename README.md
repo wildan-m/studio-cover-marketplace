@@ -152,13 +152,13 @@ tests/                 Vitest suites
 ## Tests
 
 ```bash
-npm test          # 31 tests, starts its own throwaway PostgreSQL 17
+npm test          # 32 tests, starts its own throwaway PostgreSQL 17
 npm run typecheck
 npm run lint
 ```
 
 - `tests/rls.test.ts`: isolation between studios, instructors, anonymous visitors and admins, run against real PostgreSQL through the same session layer the app uses.
-- `tests/money-flow.test.ts`: charge, hold, taught, transfer; full refund; late cancellation split; dispute and transfer reversal; duplicate webhook ignored; concurrent and repeated payout retries; held payout released by `account.updated`; declined card.
+- `tests/money-flow.test.ts`: charge, hold, taught, transfer; full refund; late cancellation split; no cancellation after the class starts; dispute and transfer reversal; duplicate webhook ignored; concurrent and repeated payout retries; held payout released by `account.updated`; declined card.
 - `tests/webhook-signatures.test.ts`: Stripe (valid, tampered, wrong secret, stale timestamp, missing header), application form and e-signature signatures, with de-duplication.
 - `tests/stripe-provider.test.ts`: the real Stripe SDK against an HTTP-level stub, checking paths, form parameters (`transfer_group`, `source_transaction`, `destination`) and idempotency keys; Resend request shape.
 - `tests/pricing.test.ts`: fee and cancellation boundaries.
