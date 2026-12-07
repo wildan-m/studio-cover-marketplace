@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --color-brand-50: #effaf6;
+  --color-brand-100: #d7f2e6;
+  --color-brand-600: #0f7a5c;
+  --color-brand-700: #0b6049;
+  --color-brand-900: #083a2d;
+}
+
+body {
+  background: #f6f7f5;
+  color: #1c2321;
+}
