@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { Card, PageHeader, Stat } from "@/components/ui";
+import { Card, Notice, PageHeader, Stat } from "@/components/ui";
 import { requireViewer } from "@/lib/auth/session";
 import { asUser } from "@/lib/db/session";
-import { money } from "@/lib/format";
+import { countOf, money } from "@/lib/format";
 
-export default async function AdminOverview() {
+export default async function AdminOverview({ searchParams }: { searchParams: Promise<{ notice?: string; error?: string }> }) {
+  const { notice, error } = await searchParams;
   const viewer = await requireViewer("admin");
   const stats = await asUser(viewer.claims, (db) =>
     db.one<{ to_review: number; ready: number; unmatched: number; held: number; holds: number; fees: number; volume: number; failed: number }>(
@@ -22,13 +23,14 @@ export default async function AdminOverview() {
   const links = [
     { href: "/admin/applications", title: "Applications", text: `${stats.to_review} in review, ${stats.ready} signed and ready to approve` },
     { href: "/admin/matches", title: "Matches", text: `${stats.unmatched} open covers start within 72 hours` },
-    { href: "/admin/ledger", title: "Ledger", text: `${stats.holds} payouts on hold` },
+    { href: "/admin/ledger", title: "Ledger", text: `${countOf(stats.holds, "payout")} on hold` },
     { href: "/admin/webhooks", title: "Webhook log", text: `${stats.failed} rejected or failed deliveries` },
     { href: "/admin/outbox", title: "Email outbox", text: "Every transactional email the platform sent" },
   ];
   return (
     <div>
       <PageHeader title="Platform overview" subtitle="Applications, matching and money movement across all studios." />
+      <Notice notice={notice} error={error} />
       <div className="mb-6 grid gap-4 md:grid-cols-4">
         <Stat label="Payment volume" value={money(stats.volume)} />
         <Stat label="Platform fees" value={money(stats.fees)} />

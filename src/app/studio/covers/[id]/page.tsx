@@ -4,7 +4,7 @@ import { confirmApplicantAction } from "@/app/actions/studio";
 import { Badge, Button, Card, Empty, Notice, PageHeader, td, th } from "@/components/ui";
 import { requireViewer } from "@/lib/auth/session";
 import { asUser } from "@/lib/db/session";
-import { money, when } from "@/lib/format";
+import { countOf, money, when } from "@/lib/format";
 import { payoutSplit } from "@/lib/pricing";
 
 interface Cover { id: string; title: string; discipline: string; starts_at: Date; duration_minutes: number; fee_cents: number; notes: string; status: string; studio_name: string; timezone: string }
@@ -49,7 +49,7 @@ export default async function CoverPage({ params, searchParams }: { params: Prom
                   <tr key={a.id}>
                     <td className={td}>
                       <Link href={`/instructors/${a.slug}`} className="font-medium hover:underline">{a.display_name}</Link>
-                      <div className="text-xs text-stone-500">{a.headline} · {a.years_teaching} yrs</div>
+                      <div className="text-xs text-stone-500">{a.headline} · {countOf(a.years_teaching, "yr")}</div>
                       <div className="text-xs text-stone-500">{a.certifications.join(", ")}</div>
                     </td>
                     <td className={`${td} max-w-xs text-stone-600`}>{a.message}</td>

@@ -30,7 +30,7 @@ function tallySubmission(eventId: string, submissionId: string) {
         { key: "q2", label: "Email", type: "INPUT_EMAIL", value: "applicant9@classcover.test" },
         { key: "q3", label: "City", type: "INPUT_TEXT", value: "Portland, OR" },
         { key: "q4", label: "Disciplines", type: "CHECKBOXES", value: ["opt_a", "opt_b"], options: [{ id: "opt_a", text: "Barre" }, { id: "opt_b", text: "Mat Pilates" }] },
-        { key: "q5", label: "Certifications", type: "TEXTAREA", value: "Barre Above Certified, CPR and AED" },
+        { key: "q5", label: "Certifications", type: "TEXTAREA", value: "Barre instructor certification, CPR and AED" },
         { key: "q6", label: "Years teaching", type: "INPUT_NUMBER", value: 4 },
       ],
     },
@@ -74,7 +74,7 @@ describe("webhook signature checks", () => {
       const [application] = await sql<{ disciplines: string[]; certifications: string[]; status: string }>(
         "select disciplines, certifications, status from public.instructor_applications where source_submission_id = 'sub_1'",
       );
-      expect(application).toEqual({ disciplines: ["Barre", "Mat Pilates"], certifications: ["Barre Above Certified", "CPR and AED"], status: "received" });
+      expect(application).toEqual({ disciplines: ["Barre", "Mat Pilates"], certifications: ["Barre instructor certification", "CPR and AED"], status: "received" });
 
       const replay = await handleIntakeWebhook(body, signTallyPayload(body, process.env.INTAKE_SIGNING_SECRET as string));
       expect(replay.outcome).toBe("duplicate");

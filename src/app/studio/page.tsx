@@ -4,7 +4,7 @@ import { Badge, Button, Card, Empty, Notice, PageHeader, Stat, inputClass, td, t
 import { requireViewer } from "@/lib/auth/session";
 import { DISCIPLINES } from "@/lib/bookings/service";
 import { asUser } from "@/lib/db/session";
-import { money, when } from "@/lib/format";
+import { countOf, money, when } from "@/lib/format";
 import { cancellationQuote } from "@/lib/pricing";
 
 interface Studio { id: string; name: string; neighbourhood: string; timezone: string }
@@ -56,7 +56,7 @@ export default async function StudioDashboard({ searchParams }: { searchParams: 
       <PageHeader title={studio ? studio.name : "Studio"} subtitle={studio ? `${studio.neighbourhood} · covers, bookings and payments` : undefined} />
       <Notice notice={notice} error={error} />
       <div className="mb-6 grid gap-4 md:grid-cols-4">
-        <Stat label="Open covers" value={data.covers.length} hint={`${data.covers.reduce((n, c) => n + c.applicants, 0)} applicants waiting`} />
+        <Stat label="Open covers" value={data.covers.length} hint={`${countOf(data.covers.reduce((n, c) => n + c.applicants, 0), "applicant")} waiting`} />
         <Stat label="Awaiting payment" value={active.filter((b) => b.status === "awaiting_payment").length} />
         <Stat label="Funds held" value={money(active.filter((b) => b.status === "funds_held").reduce((n, b) => n + b.fee_cents, 0))} hint="Released when classes are taught" />
         <Stat label="Net spend" value={money(data.spend.charged - data.spend.refunded)} hint={`${money(data.spend.refunded)} refunded`} />

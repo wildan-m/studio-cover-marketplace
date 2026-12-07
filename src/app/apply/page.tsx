@@ -33,7 +33,7 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
               ))}
             </div>
           </fieldset>
-          <label className="text-sm md:col-span-2">Certifications (comma separated)<input name="certifications" className={inputClass} defaultValue="Barre Above Certified, CPR and AED" /></label>
+          <label className="text-sm md:col-span-2">Certifications (comma separated)<input name="certifications" className={inputClass} defaultValue="Barre instructor certification, CPR and AED" /></label>
           <label className="text-sm md:col-span-2">About you<textarea name="bio" rows={3} className={inputClass} defaultValue="High-energy barre and sculpt classes, five years on the east side." /></label>
           <div className="md:col-span-2"><Button>Submit application</Button></div>
         </form>

@@ -65,7 +65,7 @@ Local sign-in lists these accounts; choosing one issues a signed session token w
 
 1. As **Test Studio Manager 1**, open *Reformer Flow, Level 2*, confirm Test Instructor 1 and pay on the local checkout page. The booking moves to *Funds held* when the `payment_intent.succeeded` webhook lands.
 2. Mark *Reformer Flow, Level 1* as taught. The transfer goes out and the ledger records the payout and the platform fee.
-3. Cancel *Lunchtime Reformer* (starts in 10 hours): partial refund plus the late cancellation fee to the instructor.
+3. Cancel *Reformer Sculpt* (starts in 10 hours): partial refund plus the late cancellation fee to the instructor.
 4. As **Test Instructor 4**, continue payout setup and finish it. The `account.updated` webhook releases the payout that was on hold for *Hatha Basics*.
 5. As **Test Admin**, open the ledger and simulate a dispute on a paid-out booking: the transfer is reversed. In the webhook log, redeliver an event and watch it get skipped as a duplicate.
 6. Submit the form at `/apply`, then in *Applications* send the agreement, open the signing page, sign it and approve the instructor. Their public profile goes live.

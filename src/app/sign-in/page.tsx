@@ -20,7 +20,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
         <Notice notice={notice} error={error} />
         <Card>
           <form action={signInWithEmail} className="space-y-3">
-            <input name="email" type="email" required placeholder="you@studio.com" className={inputClass} />
+            <input name="email" type="email" required placeholder="you@yourstudio.test" className={inputClass} />
             <Button>Email me a link</Button>
           </form>
         </Card>

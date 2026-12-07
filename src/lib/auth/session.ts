@@ -52,6 +52,9 @@ export function homePathFor(accountType: AccountType): string {
 export async function requireViewer(...allowed: AccountType[]): Promise<Viewer> {
   const viewer = await getViewer();
   if (!viewer) redirect("/sign-in");
-  if (allowed.length > 0 && !allowed.includes(viewer.accountType)) redirect(homePathFor(viewer.accountType));
+  if (allowed.length > 0 && !allowed.includes(viewer.accountType)) {
+    // Signed in, but the page belongs to another role: back to their own dashboard, with the reason.
+    redirect(`${homePathFor(viewer.accountType)}?error=${encodeURIComponent("Your account can't open that page.")}`);
+  }
   return viewer;
 }

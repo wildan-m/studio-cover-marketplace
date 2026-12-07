@@ -3,7 +3,7 @@ import { applyAction, setupPayoutsAction, withdrawAction } from "@/app/actions/i
 import { Badge, Button, Card, Empty, Notice, PageHeader, Stat, inputClass, td, th } from "@/components/ui";
 import { requireViewer } from "@/lib/auth/session";
 import { asUser } from "@/lib/db/session";
-import { money, shortDate, when } from "@/lib/format";
+import { countOf, money, shortDate, when } from "@/lib/format";
 import { payoutSplit } from "@/lib/pricing";
 
 interface PayoutAccount { stripe_account_id: string; details_submitted: boolean; transfers_active: boolean; payouts_enabled: boolean; requirements_due: string[] }
@@ -50,7 +50,7 @@ export default async function InstructorDashboard({ searchParams }: { searchPara
       <PageHeader title={`Welcome, ${viewer.displayName}`} subtitle={data.profile.headline} actions={<Link href={`/instructors/${data.profile.slug}`} className="text-sm font-medium text-brand-700">View public profile</Link>} />
       <Notice notice={notice} error={error} />
       <div className="mb-6 grid gap-4 md:grid-cols-4">
-        <Stat label="Net earnings" value={money(data.earnings?.net_cents ?? 0)} hint={`${data.earnings?.transfer_count ?? 0} payouts`} />
+        <Stat label="Net earnings" value={money(data.earnings?.net_cents ?? 0)} hint={countOf(data.earnings?.transfer_count ?? 0, "payout")} />
         <Stat label="Reversed" value={money(data.earnings?.reversed_cents ?? 0)} hint="Disputed payments" />
         <Stat label="Upcoming" value={upcoming.length} hint="Confirmed classes" />
         <Stat label="Payouts" value={accountState} hint="Stripe Connect Express" />
@@ -61,21 +61,22 @@ export default async function InstructorDashboard({ searchParams }: { searchPara
             {data.covers.length === 0 ? <Empty>No open covers right now.</Empty> : (
               <ul className="divide-y divide-stone-100">
                 {data.covers.map((c) => (
-                  <li key={c.id} className="py-3">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
+                  <li key={c.id} className="space-y-2 py-3">
+                    <div className="flex items-start justify-between gap-3">
                       <div>
                         <div className="font-medium text-stone-900">{c.title} <span className="text-sm font-normal text-stone-500">at {c.studio_name}, {c.neighbourhood}</span></div>
                         <div className="text-xs text-stone-500">{c.discipline} · {when(c.starts_at, c.timezone)} · {c.duration_minutes} min · {money(c.fee_cents)} (you receive {money(payoutSplit(c.fee_cents).instructorCents)})</div>
                         {c.notes ? <div className="mt-1 text-xs text-stone-500">{c.notes}</div> : null}
                       </div>
-                      {c.applied ? <Badge label="Applied" tone="green" /> : (
-                        <form action={applyAction} className="flex gap-2">
-                          <input type="hidden" name="coverId" value={c.id} />
-                          <input name="message" placeholder="Short note to the studio" className={`${inputClass} w-56`} defaultValue="Available and familiar with this format." />
-                          <Button>Apply</Button>
-                        </form>
-                      )}
+                      {c.applied ? <Badge label="Applied" tone="green" /> : null}
                     </div>
+                    {c.applied ? null : (
+                      <form action={applyAction} className="flex gap-2">
+                        <input type="hidden" name="coverId" value={c.id} />
+                        <input name="message" placeholder="Short note to the studio" className={`${inputClass} flex-1`} defaultValue="Available and familiar with this format." />
+                        <Button>Apply</Button>
+                      </form>
+                    )}
                   </li>
                 ))}
               </ul>

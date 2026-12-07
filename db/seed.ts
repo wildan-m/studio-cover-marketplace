@@ -35,15 +35,15 @@ const STUDIOS = [
 ];
 
 const INSTRUCTORS = [
-  { key: "i1", headline: "Reformer and mat Pilates, barre", disciplines: ["Reformer Pilates", "Mat Pilates", "Barre"], certifications: ["STOTT Pilates Full Certification", "Balanced Body Reformer"], years: 8, payout: "active",
+  { key: "i1", headline: "Reformer and mat Pilates, barre", disciplines: ["Reformer Pilates", "Mat Pilates", "Barre"], certifications: ["Comprehensive Pilates certification (450 hours)", "Reformer teacher training"], years: 8, payout: "active",
     bio: "Former dancer who teaches precise, upbeat reformer classes. Comfortable with mixed levels and pre or postnatal clients." },
-  { key: "i2", headline: "Vinyasa and yin yoga", disciplines: ["Vinyasa Yoga", "Yin Yoga"], certifications: ["RYT-500 (Yoga Alliance)"], years: 6, payout: "active",
+  { key: "i2", headline: "Vinyasa and yin yoga", disciplines: ["Vinyasa Yoga", "Yin Yoga"], certifications: ["500-hour yoga teacher training"], years: 6, payout: "active",
     bio: "Breath-led vinyasa with clear cueing, and slow yin sessions for evening schedules." },
-  { key: "i3", headline: "Indoor cycling and HIIT", disciplines: ["Indoor Cycling", "HIIT"], certifications: ["Schwinn Indoor Cycling", "ACE Group Fitness Instructor"], years: 4, payout: "active",
+  { key: "i3", headline: "Indoor cycling and HIIT", disciplines: ["Indoor Cycling", "HIIT"], certifications: ["Indoor cycling instructor certification", "Group fitness instructor certification"], years: 4, payout: "active",
     bio: "Rhythm rides built on music, and short interval sessions for early mornings." },
-  { key: "i4", headline: "Hot and vinyasa yoga", disciplines: ["Hot Yoga", "Vinyasa Yoga"], certifications: ["RYT-200 (Yoga Alliance)"], years: 3, payout: "pending",
+  { key: "i4", headline: "Hot and vinyasa yoga", disciplines: ["Hot Yoga", "Vinyasa Yoga"], certifications: ["200-hour yoga teacher training"], years: 3, payout: "pending",
     bio: "Heated flow classes with a steady pace and plenty of options for newer students." },
-  { key: "i5", headline: "Mat Pilates and barre", disciplines: ["Mat Pilates", "Barre"], certifications: ["Polestar Pilates Mat"], years: 2, payout: "none",
+  { key: "i5", headline: "Mat Pilates and barre", disciplines: ["Mat Pilates", "Barre"], certifications: ["Mat Pilates certification"], years: 2, payout: "none",
     bio: "Small-equipment mat work and barre with a focus on form." },
 ];
 
@@ -70,11 +70,11 @@ const COVERS: CoverSeed[] = [
   { key: "b-paid-3", studio: "cadence", title: "Climb and Sprint", discipline: "Indoor Cycling", hours: -146, minutes: 45, cents: 7000, status: "closed", booking: { instructor: "i3", status: "paid_out", paidHoursAgo: 170 } },
   { key: "b-paid-4", studio: "harbor", title: "Tower Class", discipline: "Reformer Pilates", hours: -98, minutes: 50, cents: 8500, status: "closed", booking: { instructor: "i1", status: "paid_out", paidHoursAgo: 120 } },
   { key: "b-reversed", studio: "cadence", title: "Endurance Ride 60", discipline: "Indoor Cycling", hours: -362, minutes: 60, cents: 7500, status: "closed", booking: { instructor: "i1", status: "reversed", paidHoursAgo: 380, matchedBy: "admin" } },
-  { key: "b-refunded", studio: "juniper", title: "Sunrise Flow", discipline: "Vinyasa Yoga", hours: 50, minutes: 60, cents: 7000, status: "cancelled", booking: { instructor: "i2", status: "cancelled_refunded", paidHoursAgo: 96, cancelHours: -48 } },
+  { key: "b-refunded", studio: "juniper", title: "Breath and Flow", discipline: "Vinyasa Yoga", hours: 50, minutes: 60, cents: 7000, status: "cancelled", booking: { instructor: "i2", status: "cancelled_refunded", paidHoursAgo: 96, cancelHours: -48 } },
   { key: "b-late", studio: "harbor", title: "Barre Burn", discipline: "Barre", hours: -22, minutes: 45, cents: 8000, status: "cancelled", booking: { instructor: "i2", status: "cancelled_late", paidHoursAgo: 120, cancelHours: -30, late: true } },
   { key: "b-held-past", studio: "harbor", title: "Reformer Flow, Level 1", discipline: "Reformer Pilates", hours: -20, minutes: 50, cents: 8500, status: "matched", booking: { instructor: "i1", status: "funds_held", paidHoursAgo: 72 } },
   { key: "b-held-future", studio: "juniper", title: "Power Vinyasa", discipline: "Vinyasa Yoga", hours: 98, minutes: 60, cents: 7500, status: "matched", booking: { instructor: "i2", status: "funds_held", paidHoursAgo: 20 } },
-  { key: "b-held-soon", studio: "harbor", title: "Lunchtime Reformer", discipline: "Reformer Pilates", hours: 10, minutes: 45, cents: 8000, status: "matched", booking: { instructor: "i1", status: "funds_held", paidHoursAgo: 40 } },
+  { key: "b-held-soon", studio: "harbor", title: "Reformer Sculpt", discipline: "Reformer Pilates", hours: 10, minutes: 45, cents: 8000, status: "matched", booking: { instructor: "i1", status: "funds_held", paidHoursAgo: 40 } },
   { key: "b-awaiting", studio: "cadence", title: "Tempo Ride", discipline: "Indoor Cycling", hours: 74, minutes: 45, cents: 6500, status: "matched", booking: { instructor: "i3", status: "awaiting_payment", matchedBy: "admin" } },
   { key: "b-taught-held", studio: "juniper", title: "Hatha Basics", discipline: "Hot Yoga", hours: -44, minutes: 60, cents: 7000, status: "closed", booking: { instructor: "i4", status: "taught", paidHoursAgo: 96, hold: "Waiting on instructor payout setup" } },
 ];
@@ -141,9 +141,9 @@ export async function seed(client: pg.Client): Promise<void> {
 
     // Applications in the review pipeline.
     const pipeline = [
-      { n: 1, status: "received", disciplines: ["Indoor Cycling"], certs: ["Stages Cycling Instructor"], years: 3, hoursAgo: 3, envelope: null },
-      { n: 2, status: "agreement_sent", disciplines: ["Barre", "Mat Pilates"], certs: ["Barre Above Certified"], years: 5, hoursAgo: 30, envelope: "sent" },
-      { n: 3, status: "agreement_signed", disciplines: ["Vinyasa Yoga", "Hot Yoga"], certs: ["RYT-200 (Yoga Alliance)", "CPR and AED"], years: 4, hoursAgo: 52, envelope: "completed" },
+      { n: 1, status: "received", disciplines: ["Indoor Cycling"], certs: ["Indoor cycling instructor certification"], years: 3, hoursAgo: 3, envelope: null },
+      { n: 2, status: "agreement_sent", disciplines: ["Barre", "Mat Pilates"], certs: ["Barre instructor certification"], years: 5, hoursAgo: 30, envelope: "sent" },
+      { n: 3, status: "agreement_signed", disciplines: ["Vinyasa Yoga", "Hot Yoga"], certs: ["200-hour yoga teacher training", "CPR and AED"], years: 4, hoursAgo: 52, envelope: "completed" },
       { n: 4, status: "rejected", disciplines: ["HIIT"], certs: ["Online HIIT course"], years: 1, hoursAgo: 100, envelope: null },
     ];
     for (const item of pipeline) {
@@ -254,7 +254,7 @@ export async function seed(client: pg.Client): Promise<void> {
     }
 
     const emails = [
-      { to: "manager1@classcover.test", subject: "Payment received for Lunchtime Reformer", template: "payment_received", text: "We received $80.00 for Lunchtime Reformer. The funds are held until the class is marked as taught.", hoursAgo: 40 },
+      { to: "manager1@classcover.test", subject: "Payment received for Reformer Sculpt", template: "payment_received", text: "We received $80.00 for Reformer Sculpt. The funds are held until the class is marked as taught.", hoursAgo: 40 },
       { to: "instructor1@classcover.test", subject: "Payout sent: $72.25", template: "payout_sent", text: "$72.25 for Tower Class at Harbor Light Pilates is on its way to your bank account.", hoursAgo: 97 },
       { to: "instructor2@classcover.test", subject: "Barre Burn was cancelled", template: "booking_cancelled_instructor", text: "Harbor Light Pilates cancelled Barre Burn inside 24 hours. You receive a late cancellation fee of $34.00.", hoursAgo: 30 },
       { to: "instructor4@classcover.test", subject: "Finish payout setup to get paid", template: "payout_setup_needed", text: "$59.50 for Hatha Basics is ready for you. Finish payout setup in your dashboard and it will be sent automatically.", hoursAgo: 43 },

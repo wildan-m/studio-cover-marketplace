@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Card, PageHeader, Stat } from "@/components/ui";
 import { asAnon } from "@/lib/db/session";
-import { shortDate } from "@/lib/format";
+import { countOf, shortDate } from "@/lib/format";
 
 interface PublicProfile { id: string; display_name: string; headline: string; bio: string; city: string; disciplines: string[]; certifications: string[]; years_teaching: number; approved_at: Date }
 
@@ -26,7 +26,7 @@ export default async function InstructorProfile({ params }: { params: Promise<{ 
       <div className="mb-6 grid gap-4 md:grid-cols-3">
         <Stat label="Classes covered" value={stats.classes_covered} />
         <Stat label="Studios" value={stats.studios_served} />
-        <Stat label="Teaching" value={`${profile.years_teaching} yrs`} hint={`Approved ${shortDate(profile.approved_at)}`} />
+        <Stat label="Teaching" value={countOf(profile.years_teaching, "yr")} hint={`Approved ${shortDate(profile.approved_at)}`} />
       </div>
       <Card title="About">
         <p className="text-sm leading-6 text-stone-700">{profile.bio}</p>

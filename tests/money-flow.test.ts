@@ -80,11 +80,11 @@ describe("money flow through the payment simulator and the webhook handler", () 
 
   it("splits a late cancellation: partial refund, late fee to the instructor, platform fee kept", async () => {
     const manager = await viewer("manager1@classcover.test");
-    const booking = await bookingByTitle("Lunchtime Reformer");
+    const booking = await bookingByTitle("Reformer Sculpt");
     const result = await cancelBooking(manager, booking.id);
     expect(result).toMatchObject({ kind: "late", refundCents: 4000, payout: { status: "paid" } });
     await simulator.flush();
-    const after = await bookingByTitle("Lunchtime Reformer");
+    const after = await bookingByTitle("Reformer Sculpt");
     expect(after.status).toBe("cancelled_late");
     expect(after.instructor_paid_cents).toBe(3400);
     const ledger = await ledgerFor(booking.id);

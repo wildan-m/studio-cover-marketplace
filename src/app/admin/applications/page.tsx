@@ -2,7 +2,7 @@ import { approveAction, rejectAction, sendAgreementAction } from "@/app/actions/
 import { Badge, Button, Card, Notice, PageHeader, inputClass, td, th } from "@/components/ui";
 import { requireViewer } from "@/lib/auth/session";
 import { asUser } from "@/lib/db/session";
-import { shortDate } from "@/lib/format";
+import { countOf, shortDate } from "@/lib/format";
 
 interface Application {
   id: string; full_name: string; email: string; city: string; disciplines: string[]; certifications: string[]; years_teaching: number;
@@ -32,7 +32,7 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
             {applications.map((a) => (
               <tr key={a.id}>
                 <td className={td}><div className="font-medium">{a.full_name}</div><div className="text-xs text-stone-500">{a.email} · {a.city}</div><div className="text-xs text-stone-400">Received {shortDate(a.received_at)}</div></td>
-                <td className={td}>{a.disciplines.join(", ")}<div className="text-xs text-stone-500">{a.years_teaching} yrs</div></td>
+                <td className={td}>{a.disciplines.join(", ")}<div className="text-xs text-stone-500">{countOf(a.years_teaching, "yr")}</div></td>
                 <td className={`${td} text-xs`}>{a.certifications.join(", ")}</td>
                 <td className={td}>
                   {a.envelope_status ? <Badge status={a.envelope_status} /> : <span className="text-xs text-stone-400">Not sent</span>}

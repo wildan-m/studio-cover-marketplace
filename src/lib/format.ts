@@ -41,3 +41,8 @@ export function zonedLocalToDate(local: string, timeZone: string): Date {
   const zoned = Date.UTC(part("year"), part("month") - 1, part("day"), part("hour"), part("minute"), part("second"));
   return new Date(asUtc.getTime() - (zoned - asUtc.getTime()));
 }
+
+/** "1 payout", "3 payouts": a count with the noun in the right number. */
+export function countOf(n: number, singular: string, plural = `${singular}s`): string {
+  return `${n} ${n === 1 ? singular : plural}`;
+}
