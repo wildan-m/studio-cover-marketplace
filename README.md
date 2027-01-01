@@ -4,6 +4,10 @@ A two-sided marketplace for fitness studios that need a substitute instructor. P
 
 Built with Next.js 16 (App Router, Server Actions), TypeScript, PostgreSQL with row-level security in the Supabase model, and Stripe Connect.
 
+> [!NOTE]
+> **Test data only.** The studios, the people and every payment in this repository and its
+> recording are made up. None of it is real client data.
+
 ## Walkthrough
 
 ![Walkthrough of Class Cover Exchange: a studio pays for a cover class, an instructor finishes payout setup, and the platform team approves an application, matches a cover and reviews the ledger and webhook log](docs/studio-cover-marketplace-walkthrough.gif)
